@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+:root {
+  color: #f5f7ff;
+  background:
+    radial-gradient(circle at top, rgba(117, 98, 255, 0.18), transparent 32%),
+    linear-gradient(180deg, #050816 0%, #091024 52%, #050816 100%);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+@theme {
+  --color-ink-950: #050816;
+  --color-ink-900: #091024;
+  --color-ink-800: #101936;
+  --color-ink-700: #152044;
+  --color-ink-600: #202e5f;
+  --color-brand-400: #7c6cff;
+  --color-brand-300: #9a8cff;
+  --color-brand-200: #c9c2ff;
+  --color-line: rgba(148, 163, 184, 0.14);
+  --color-copy: rgba(226, 232, 240, 0.8);
+  --color-copy-soft: rgba(191, 200, 216, 0.6);
+  --font-display: "Sora", "Segoe UI", sans-serif;
+  --shadow-panel:
+    0 24px 80px rgba(5, 8, 22, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top, rgba(117, 98, 255, 0.18), transparent 32%),
+    linear-gradient(180deg, #050816 0%, #091024 52%, #050816 100%);
+  color: #f8fafc;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@utility panel {
+  @apply rounded-[28px] border border-white/8 bg-white/4 shadow-[var(--shadow-panel)] backdrop-blur-xl;
+}
+
+@utility section-shell {
+  @apply mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12;
+}
+
+@utility section-gap {
+  @apply py-18 sm:py-24;
+}
+
+@utility title-gradient {
+  background: linear-gradient(135deg, #f8fafc 0%, #9a8cff 48%, #7c6cff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility mesh-glow {
+  background:
+    radial-gradient(circle at 25% 25%, rgba(124, 108, 255, 0.4), transparent 0 35%),
+    radial-gradient(circle at 78% 30%, rgba(56, 189, 248, 0.25), transparent 0 26%),
+    radial-gradient(circle at 60% 80%, rgba(236, 72, 153, 0.16), transparent 0 24%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.hero-card {
+  transform-style: preserve-3d;
+  animation: floatCard 7s ease-in-out infinite;
+}
+
+.hero-card-layer {
+  transform: translateZ(34px);
+}
+
+.hero-orb {
+  animation: pulseOrb 6s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0%,
+  100% {
+    transform: perspective(1600px) rotateX(6deg) rotateY(-8deg) translateY(0);
+  }
+
+  50% {
+    transform: perspective(1600px) rotateX(1deg) rotateY(8deg) translateY(-14px);
+  }
+}
+
+@keyframes pulseOrb {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(12px, -14px, 0) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-card,
+  .hero-orb {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
